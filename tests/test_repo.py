@@ -39,8 +39,8 @@ class Repo(unittest.TestCase):
         self.assertEqual(found, sorted(SKILLS))
 
     def test_root_matches_the_reel(self):
-        # .claude/ holds this fork's project-local skill links (symlinks to the folders below).
-        root = sorted(d for d in os.listdir(ROOT) if not d.startswith(".git") and d != ".claude")
+        # .claude/ holds this fork's skill links; trader/ holds its trading rules.
+        root = sorted(d for d in os.listdir(ROOT) if not d.startswith(".git") and d not in (".claude", "trader"))
         self.assertEqual(root, sorted([".claude-plugin", "LICENSE", "README.md", "tests"] + SKILLS))
 
     def test_frontmatter_name_and_description(self):
