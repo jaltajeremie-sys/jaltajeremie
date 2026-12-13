@@ -1,0 +1,3 @@
+# Working data written by the trader skills (plans, orders, your config with SEC user agent)
+/trader/
+__pycache__/
